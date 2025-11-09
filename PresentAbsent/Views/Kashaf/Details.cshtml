@@ -1,0 +1,28 @@
+﻿@model Present.DAL.Entities.Kashaf
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Kashaf Details";
+}
+
+<h2 class="mt-3 mb-4">تفاصيل الكشاف</h2>
+
+<div class="card mb-3" style="max-width: 540px;">
+    <div class="row g-0">
+        <div class="col-md-4">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="img-fluid rounded-start" alt="@Model.Name" />
+            }
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">@Model.Name</h5>
+                <p class="card-text"><strong>تاريخ الميلاد:</strong> @Model.Birthday.ToShortDateString()</p>
+                <p class="card-text"><strong>الوحدة:</strong> @Model.we7Da.Name</p>
+
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">تعديل</a>
+                <a asp-action="Index" class="btn btn-secondary">رجوع</a>
+            </div>
+        </div>
+    </div>
+</div>

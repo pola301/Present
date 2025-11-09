@@ -1,0 +1,112 @@
+﻿@model Present.DAL.Entities.Kashaf
+@{
+    ViewData["Title"] = "Mark Attendance";
+}
+
+<div class="container text-center mt-5">
+    @if (Model != null)
+    {
+        <h2 class="fw-bold">@Model.Name</h2>
+
+        <div id="card" class="swipe-card mt-4 mx-auto shadow-lg rounded-4">
+            <img src="@Model.ImageUrl"
+                 alt="@Model.Name"
+                 class="rounded-4"
+                 style="width:100%;height:300px;object-fit:cover;" />
+        </div>
+
+        <p class="text-muted mt-4">اسحب يمين = حاضر ✅ | شمال = غايب ❌</p>
+    }
+    else
+    {
+        <h3 class="text-danger mt-5">لا يوجد كشافين لتسجيلهم!</h3>
+    }
+</div>
+
+<form id="attendanceForm" asp-action="Mark" method="post" style="display:none;">
+    <input type="hidden" name="sessionId" value="@ViewData["SessionId"]" />
+    <input type="hidden" name="kashafId" value="@Model?.Id" />
+    <input type="hidden" id="isPresent" name="isPresent" />
+</form>
+
+<style>
+    body {
+        background: #f4f4f9;
+        font-family: "Cairo", sans-serif;
+        overflow-x: hidden;
+    }
+
+    .swipe-card {
+        width: 90%;
+        max-width: 350px;
+        height: 300px;
+        position: relative;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        touch-action: pan-y;
+        user-select: none;
+    }
+
+        .swipe-card.dragging {
+            cursor: grabbing;
+        }
+
+    h2 {
+        font-weight: bold;
+    }
+</style>
+
+<script>
+    const card = document.getElementById("card");
+    const form = document.getElementById("attendanceForm");
+    const isPresentInput = document.getElementById("isPresent");
+
+    if (card) {
+        let startX = 0;
+        let currentX = 0;
+        let dragging = false;
+
+        const handleStart = (x) => {
+            startX = x;
+            dragging = true;
+            card.classList.add("dragging");
+        };
+
+        const handleMove = (x) => {
+            if (!dragging) return;
+            currentX = x - startX;
+            card.style.transform = `translateX(${currentX}px) rotate(${currentX / 10}deg)`;
+        };
+
+        const handleEnd = () => {
+            dragging = false;
+            card.classList.remove("dragging");
+
+            if (currentX > 120) {
+                // سحب يمين = حاضر
+                isPresentInput.value = true;
+                card.style.transform = "translateX(1000px) rotate(20deg)";
+                setTimeout(() => form.submit(), 300);
+            } else if (currentX < -120) {
+                // سحب شمال = غايب
+                isPresentInput.value = false;
+                card.style.transform = "translateX(-1000px) rotate(-20deg)";
+                setTimeout(() => form.submit(), 300);
+            } else {
+                // رجعها مكانها
+                card.style.transform = "translateX(0) rotate(0)";
+            }
+
+            currentX = 0;
+        };
+
+        // 🖱️ ماوس (كمبيوتر)
+        card.addEventListener("mousedown", (e) => handleStart(e.clientX));
+        document.addEventListener("mousemove", (e) => handleMove(e.clientX));
+        document.addEventListener("mouseup", handleEnd);
+
+        // 📱 لمس (موبايل)
+        card.addEventListener("touchstart", (e) => handleStart(e.touches[0].clientX));
+        card.addEventListener("touchmove", (e) => handleMove(e.touches[0].clientX));
+        card.addEventListener("touchend", handleEnd);
+    }
+</script>

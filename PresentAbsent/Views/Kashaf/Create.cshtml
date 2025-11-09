@@ -1,0 +1,47 @@
+﻿@model Present.BLL.ModelVM.CreateVM
+
+@{
+    Layout = "_Layout";
+}
+
+<h4>Create</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" asp-controller="Kashaf" method="post" enctype="multipart/form-data" class="needs-validation">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Name">Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Birthday">Birthday</label>
+                <input asp-for="Birthday" type="date" class="form-control" />
+                <span asp-validation-for="Birthday" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="We7daId">الوحدة</label>
+                <select asp-for="We7daId" class="form-control" asp-items="@(new SelectList(ViewBag.We7dat, "Id", "Name"))">
+                    <option value="">-- اختر الوحدة --</option>
+                </select>
+                <span asp-validation-for="We7daId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Image">Image</label>
+                <input asp-for="Image" type="file" class="form-control" />
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+
+            <input type="submit" value="Create" class="btn btn-primary mt-2" />
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+}

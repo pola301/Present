@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Session Complete";
+    int sessionId = ViewData["SessionId"] as int? ?? 0;
+}
+
+<div class="container text-center mt-5">
+    <h2 class="text-success mb-3">✅ تم تسجيل كل الكشافين!</h2>
+    <p class="lead">شكرًا على مجهودك 💪</p>
+
+    @if (sessionId != 0)
+    {
+        <a href="@Url.Action("Summary", "Attendence", new { sessionId = sessionId })"
+           class="btn btn-primary mt-4 rounded-pill px-4">
+            عرض الملخص 📋
+        </a>
+    }
+    else
+    {
+        <p class="text-danger mt-4">لا يمكن عرض الملخص: Session غير موجود.</p>
+    }
+</div>
+
+<style>
+    body {
+        background: #f0fff0;
+        font-family: "Cairo", sans-serif;
+    }
+</style>

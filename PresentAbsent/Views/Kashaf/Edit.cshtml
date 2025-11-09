@@ -1,0 +1,51 @@
+﻿@model Present.BLL.ModelVM.EditVM
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Edit Kashaf";
+}
+
+<h2 class="mt-3 mb-4">تعديل الكشاف</h2>
+
+<form asp-action="Edit" asp-controller="Kashaf" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Name">الاسم</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Birthday">تاريخ الميلاد</label>
+        <input asp-for="Birthday" type="date" class="form-control" />
+        <span asp-validation-for="Birthday" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="We7daId">الوحدة</label>
+        <select asp-for="We7daId" class="form-control" asp-items="@(ViewBag.We7dat as SelectList)">
+            <option value="">-- اختر الوحدة --</option>
+        </select>
+        <span asp-validation-for="We7daId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Image">الصورة</label>
+        <input asp-for="Image" type="file" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.Image?.FileName))
+        {
+            <img src="@Model.Image" style="width:80px;height:80px;object-fit:cover;" class="mt-2 rounded" />
+        }
+        <span asp-validation-for="Image" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">تعديل</button>
+    <a asp-action="Index" class="btn btn-secondary">رجوع</a>
+</form>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+}

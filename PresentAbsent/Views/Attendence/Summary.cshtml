@@ -1,0 +1,45 @@
+﻿@model Present.DAL.Entities.AttendenceSession
+@{
+    ViewData["Title"] = "Attendance Summary";
+}
+
+@if (Model != null && Model.We7Da != null && Model.Records != null)
+{
+    <div class="container mt-5">
+        <h2 class="mb-4 text-center">📋 ملخص الحضور للوحدة: @Model.We7Da.Name</h2>
+        <h5 class="text-center text-muted mb-3">تاريخ الجلسة: @Model.date.ToShortDateString()</h5>
+
+        <table class="table table-bordered table-striped mt-4">
+            <thead class="table-dark">
+                <tr>
+                    <th>الكشاف</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var record in Model.Records)
+                {
+                    <tr>
+                        <td>@record.Kashaf.Name</td>
+                        <td>
+                            @if (record.AttendanceStatus == Present.DAL.Entities.AttendenceRecord.Status.Present)
+                            {
+                                <span class="badge bg-success">حاضر</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">غايب</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger mt-5 text-center">
+        لا توجد بيانات للعرض. تأكد من أن الجلسة تحتوي على كشافين وأن الوحدة موجودة.
+    </div>
+}
